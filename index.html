@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Wireframe Planning Guide – Unit C Community Project</title>
+<style>
+  :root {
+    --brand: #2563eb;
+    --brand-light: #eff6ff;
+    --brand-dark: #1d4ed8;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --surface: #ffffff;
+    --bg: #f8fafc;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --radius: 10px;
+    --shadow: 0 1px 4px rgba(0,0,0,.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 15px; }
+
+  /* ── TOP BAR ── */
+  .top-bar {
+    background: var(--brand);
+    color: #fff;
+    text-align: center;
+    padding: 6px 16px;
+    font-size: 12px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--brand);
+    padding: 18px 24px 14px;
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  header h1 { font-size: 22px; color: var(--brand-dark); line-height: 1.2; }
+  header p  { color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .progress-badge {
+    margin-left: auto;
+    background: var(--brand-light);
+    color: var(--brand);
+    border: 1px solid #bfdbfe;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* ── LAYOUT ── */
+  main { max-width: 860px; margin: 28px auto; padding: 0 16px 60px; }
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .card-header {
+    background: var(--brand);
+    color: #fff;
+    padding: 11px 18px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: .3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-body { padding: 20px 22px; }
+
+  /* ── FORM ELEMENTS ── */
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+  .field input[type=text],
+  .field textarea,
+  .field select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+    transition: border-color .15s;
+  }
+  .field input[type=text]:focus,
+  .field textarea:focus,
+  .field select:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+  }
+  .field textarea { resize: vertical; min-height: 68px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* ── COLOUR PALETTE ── */
+  .palette-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .swatch {
+    width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+    border: 3px solid transparent; transition: transform .1s, border-color .1s;
+    position: relative;
+  }
+  .swatch.selected { border-color: #1e293b; transform: scale(1.15); }
+  .swatch:nth-child(1) { background:#2563eb; }
+  .swatch:nth-child(2) { background:#16a34a; }
+  .swatch:nth-child(3) { background:#dc2626; }
+  .swatch:nth-child(4) { background:#7c3aed; }
+  .swatch:nth-child(5) { background:#ea580c; }
+  .swatch:nth-child(6) { background:#0891b2; }
+  .swatch:nth-child(7) { background:#be185d; }
+  .swatch:nth-child(8) { background:#854d0e; }
+  .swatch:nth-child(9) { background:#374151; }
+  .swatch:nth-child(10){ background:#f8fafc; border:1px solid #cbd5e1; }
+  .custom-color { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+  .custom-color input[type=color] { width: 34px; height: 34px; border: none; padding: 0; cursor: pointer; border-radius: 50%; }
+  .selected-colours { display: flex; gap: 8px; margin-top: 10px; }
+  .colour-chip {
+    display: flex; align-items: center; gap: 6px;
+    padding: 4px 10px 4px 6px;
+    background: #f1f5f9; border-radius: 20px; font-size: 12px; font-weight: 600;
+  }
+  .colour-chip .dot { width: 16px; height: 16px; border-radius: 50%; }
+
+  /* ── TABS ── */
+  .tabs { display: flex; border-bottom: 2px solid var(--border); overflow-x: auto; }
+  .tab-btn {
+    padding: 10px 18px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color .15s, border-color .15s;
+  }
+  .tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); }
+  .tab-btn.done::after { content: " ✓"; color: var(--success); }
+  .tab-panel { display: none; padding: 22px; }
+  .tab-panel.active { display: block; }
+
+  /* ── PAGE PLANNER ── */
+  .page-section {
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    background: #fafbfc;
+  }
+  .page-section h4 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .page-section h4 span { font-size: 16px; }
+
+  /* ── IMAGE UPLOAD ── */
+  .img-upload-area {
+    border: 2px dashed #bfdbfe;
+    border-radius: 8px;
+    padding: 18px;
+    text-align: center;
+    background: #f0f7ff;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+    margin-top: 10px;
+    position: relative;
+  }
+  .img-upload-area:hover { background: #e0effe; border-color: var(--brand); }
+  .img-upload-area input[type=file] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+  .img-upload-area .upload-icon { font-size: 26px; display: block; margin-bottom: 4px; }
+  .img-upload-area p { font-size: 12px; color: var(--muted); }
+  .img-upload-area p strong { color: var(--brand); }
+  .img-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .img-thumb {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    aspect-ratio: 4/3;
+  }
+  .img-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .img-thumb .remove-btn {
+    position: absolute; top: 4px; right: 4px;
+    background: rgba(0,0,0,.6); color: #fff;
+    border: none; border-radius: 50%;
+    width: 20px; height: 20px;
+    font-size: 12px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+  }
+  .img-thumb .img-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(0,0,0,.45); color: #fff;
+    font-size: 10px; padding: 3px 5px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* ── SECTION LABEL NOTE ── */
+  .section-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* ── BUTTONS ── */
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px; border-radius: 7px; font-size: 14px;
+    font-weight: 600; cursor: pointer; border: none; transition: all .15s;
+    text-decoration: none;
+  }
+  .btn-primary   { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-dark); }
+  .btn-secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: #e8edf3; }
+  .btn-success   { background: var(--success); color: #fff; }
+  .btn-success:hover { background: #059669; }
+  .btn-accent    { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #d97706; }
+
+  /* ── SAVE INDICATOR ── */
+  #save-indicator {
+    font-size: 12px; color: var(--success);
+    display: none; margin-left: auto; align-items: center; gap: 4px;
+  }
+  #save-indicator.visible { display: flex; }
+
+  /* ── STEP HEADERS ── */
+  .step-heading {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--brand-dark);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .step-badge {
+    background: var(--brand);
+    color: #fff;
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  /* ── GENERATE SECTION ── */
+  .gen-note {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 540px) {
+    .field-row { grid-template-columns: 1fr; }
+    .btn-row { flex-direction: column; }
+    header { padding: 14px 14px 10px; }
+    .progress-badge { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">Media Arts in Practice – Unit C</div>
+
+<header>
+  <div>
+    <h1>🖥️ Website Wireframe Planning Guide</h1>
+    <p>Community Website Design &amp; Presentation | Plan all 5 pages, then generate your starter site</p>
+  </div>
+  <div class="progress-badge" id="progress-badge">0 / 5 pages planned</div>
+</header>
+
+<main>
+
+  <!-- ─────────── STEP 1 ─────────── -->
+  <section class="card">
+    <div class="card-header">
+      <span>✏️</span> Step 1 – Your Design Concept
+    </div>
+    <div class="card-body">
+
+      <div class="field-row">
+        <div class="field">
+          <label>Your name</label>
+          <input type="text" id="student-name" placeholder="e.g. Jordan Smith">
+        </div>
+        <div class="field">
+          <label>Class</label>
+          <input type="text" id="student-class" placeholder="e.g. 10B">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Website topic (person, event, issue or community group)</label>
+        <input type="text" id="topic" placeholder="e.g. Local basketball club">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Target audience</label>
+          <input type="text" id="audience" placeholder="e.g. Local families, ages 8–40">
+        </div>
+        <div class="field">
+          <label>Purpose / goal</label>
+          <input type="text" id="purpose" placeholder="e.g. Promote events &amp; recruit members">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Industry / format</label>
+          <input type="text" id="industry" placeholder="e.g. Community sport">
+        </div>
+        <div class="field">
+          <label>Websites that inspired you (URLs)</label>
+          <input type="text" id="inspiration" placeholder="e.g. basketball.com.au">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Main font choice</label>
+          <select id="font-choice">
+            <option value="">Select a font…</option>
+            <option value="Arial">Arial – clean, modern</option>
+            <option value="Georgia">Georgia – classic, editorial</option>
+            <option value="Verdana">Verdana – readable, accessible</option>
+            <option value="'Trebuchet MS'">Trebuchet MS – friendly, rounded</option>
+            <option value="'Courier New'">Courier New – bold, technical</option>
+            <option value="Palatino">Palatino – elegant, literary</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Design style / mood</label>
+          <input type="text" id="mood" placeholder="e.g. Bold, energetic, community feel">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Colour palette — click to select up to 3 colours (1st = main, 2nd = accent)</label>
+        <div class="palette-row" id="swatches">
+          <div class="swatch" data-color="#2563eb" title="Blue"></div>
+          <div class="swatch" data-color="#16a34a" title="Green"></div>
+          <div class="swatch" data-color="#dc2626" title="Red"></div>
+          <div class="swatch" data-color="#7c3aed" title="Purple"></div>
+          <div class="swatch" data-color="#ea580c" title="Orange"></div>
+          <div class="swatch" data-color="#0891b2" title="Teal"></div>
+          <div class="swatch" data-color="#be185d" title="Pink"></div>
+          <div class="swatch" data-color="#854d0e" title="Brown"></div>
+          <div class="swatch" data-color="#374151" title="Dark grey"></div>
+          <div class="swatch" data-color="#f8fafc" title="White"></div>
+          <span class="custom-color">or pick custom → <input type="color" id="custom-color" value="#ff6b35"></span>
+        </div>
+        <div class="selected-colours" id="selected-colours"></div>
+      </div>
+
+      <!-- 🖼️ STEP 1 IMAGE UPLOAD -->
+      <div class="field">
+        <label>📸 Inspiration images / moodboard</label>
+        <p class="section-note">Upload screenshots, colour swatches, or photos that capture the look and feel you want.</p>
+        <div class="img-upload-area" onclick="triggerUpload('moodboard-upload')">
+          <input type="file" id="moodboard-upload" accept="image/*" multiple onchange="handleImages(this,'moodboard-preview')">
+          <span class="upload-icon">🖼️</span>
+          <p><strong>Click to upload</strong> or drag &amp; drop images here</p>
+          <p>PNG, JPG, GIF, WEBP accepted</p>
+        </div>
+        <div class="img-preview-grid" id="moodboard-preview"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─────────── STEP 2 ─────────── -->
+  <section class="card">
+    <div class="card-header">
+      <span>📐</span> Step 2 – Plan Each Page
+    </div>
+
+    <div class="tabs" id="page-tabs">
+      <button class="tab-btn active" data-tab="0" onclick="switchTab(0)">🏠 Home</button>
+      <button class="tab-btn" data-tab="1" onclick="switchTab(1)">📄 Page 2</button>
+      <button class="tab-btn" data-tab="2" onclick="switchTab(2)">📄 Page 3</button>
+      <button class="tab-btn" data-tab="3" onclick="switchTab(3)">📄 Page 4</button>
+      <button class="tab-btn" data-tab="4" onclick="switchTab(4)">✉️ Contact</button>
+    </div>
+
+    <!-- Generate 5 identical tab panels via JS below -->
+    <div id="tab-panels"></div>
+
+  </section>
+
+  <!-- ─────────── STEP 3 ─────────── -->
+  <section class="card">
+    <div class="card-header">
+      <span>🚀</span> Step 3 – Generate Your Starter Site
+    </div>
+    <div class="card-body">
+      <p class="gen-note">
+        When your plan is ready, use the buttons below. Your wireframes become <strong>5 real, linked HTML pages</strong>
+        using your colours, font, and content labels. Download them, open in your web editor, and replace
+        the placeholders with your real content and images.
+      </p>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="previewSite()">👀 Preview my website</button>
+        <button class="btn btn-success" onclick="exportHTML()">⬇️ Download HTML (with images)</button>
+        <button class="btn btn-secondary" onclick="window.print()">🖨️ Print my plan</button>
+        <span id="save-indicator" class="visible">✓ Saved</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ── PAGE DATA ──────────────────────────────────────────────────────────────
+const PAGE_NAMES = ['Home', 'Page 2', 'Page 3', 'Page 4', 'Contact'];
+const PAGE_ICONS = ['🏠', '📄', '📄', '📄', '✉️'];
+const SECTIONS = [
+  { key: 'header',  label: '🔝 Header / navigation', note: 'Logo, site name, menu links' },
+  { key: 'hero',    label: '🌟 Hero / banner',        note: 'Main headline, tagline, call-to-action button' },
+  { key: 'content', label: '📝 Main content',         note: 'Text, columns, key information' },
+  { key: 'media',   label: '🖼️ Images / media',       note: 'Photos, icons, videos, gallery' },
+  { key: 'footer',  label: '📌 Footer',               note: 'Contact, links, copyright' },
+];
+
+// Store images as data-URLs per page-section
+const imageStore = {}; // e.g. { 'p0-hero': ['dataURL', ...] }
+
+// ── BUILD TAB PANELS ───────────────────────────────────────────────────────
+const panelsContainer = document.getElementById('tab-panels');
+PAGE_NAMES.forEach((name, pi) => {
+  const panel = document.createElement('div');
+  panel.className = 'tab-panel' + (pi === 0 ? ' active' : '');
+  panel.id = `panel-${pi}`;
+
+  let html = `<div class="step-heading"><span class="step-badge">${pi+1}</span>${PAGE_ICONS[pi]} ${name}</div>`;
+
+  SECTIONS.forEach(sec => {
+    const key = `p${pi}-${sec.key}`;
+    html += `
+    <div class="page-section">
+      <h4><span>${sec.label}</span></h4>
+      <div class="field">
+        <textarea id="${key}-desc" rows="2" placeholder="Describe what goes in this section…" oninput="markDone(${pi})">${''}</textarea>
+      </div>
+      <p class="section-note">${sec.note}</p>
+      <div class="img-upload-area" onclick="triggerUpload('${key}-upload')">
+        <input type="file" id="${key}-upload" accept="image/*" multiple
+          onchange="handleImages(this,'${key}-preview','${key}')">
+        <span class="upload-icon">📸</span>
+        <p><strong>Upload images</strong> for this section (optional)</p>
+        <p>Drag &amp; drop or click — PNG, JPG, GIF, WEBP</p>
+      </div>
+      <div class="img-preview-grid" id="${key}-preview"></div>
+    </div>`;
+  });
+
+  html += `
+    <div class="field" style="margin-top:14px;">
+      <label>Any extra notes for this page</label>
+      <textarea id="p${pi}-notes" rows="2" placeholder="Notes, layout ideas, links to reference sites…" oninput="markDone(${pi})"></textarea>
+    </div>`;
+
+  panel.innerHTML = html;
+  panelsContainer.appendChild(panel);
+});
+
+// ── TAB SWITCHING ──────────────────────────────────────────────────────────
+function switchTab(i) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`panel-${i}`).classList.add('active');
+  document.querySelectorAll('.tab-btn')[i].classList.add('active');
+}
+
+const donePages = new Set();
+function markDone(pi) {
+  const panel = document.getElementById(`panel-${pi}`);
+  const hasText = [...panel.querySelectorAll('textarea')].some(t => t.value.trim().length > 0);
+  const btn = document.querySelectorAll('.tab-btn')[pi];
+  if (hasText) { donePages.add(pi); btn.classList.add('done'); }
+  else          { donePages.delete(pi); btn.classList.remove('done'); }
+  document.getElementById('progress-badge').textContent = `${donePages.size} / 5 pages planned`;
+  autosave();
+}
+
+// ── COLOUR PALETTE ─────────────────────────────────────────────────────────
+let selectedColors = [];
+document.querySelectorAll('.swatch').forEach(s => {
+  s.addEventListener('click', () => {
+    const c = s.dataset.color;
+    if (s.classList.contains('selected')) {
+      s.classList.remove('selected');
+      selectedColors = selectedColors.filter(x => x !== c);
+    } else if (selectedColors.length < 3) {
+      s.classList.add('selected');
+      selectedColors.push(c);
+    }
+    renderChips();
+    autosave();
+  });
+});
+document.getElementById('custom-color').addEventListener('input', function() {
+  if (selectedColors.length < 3) { selectedColors.push(this.value); renderChips(); autosave(); }
+});
+function renderChips() {
+  const el = document.getElementById('selected-colours');
+  const labels = ['Main','Accent','3rd'];
+  el.innerHTML = selectedColors.map((c,i) =>
+    `<div class="colour-chip"><div class="dot" style="background:${c}"></div>${labels[i]}: ${c}</div>`
+  ).join('');
+}
+
+// ── IMAGE UPLOAD HELPERS ───────────────────────────────────────────────────
+function triggerUpload(id) {
+  // click handled by the input itself via the overlay; this is a fallback
+}
+
+function handleImages(input, previewId, storeKey) {
+  const files = Array.from(input.files);
+  const grid = document.getElementById(previewId);
+  if (!storeKey) storeKey = previewId; // moodboard fallback
+  if (!imageStore[storeKey]) imageStore[storeKey] = [];
+
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const dataUrl = e.target.result;
+      imageStore[storeKey].push({ dataUrl, name: file.name });
+      renderThumb(grid, storeKey, imageStore[storeKey].length - 1, dataUrl, file.name);
+    };
+    reader.readAsDataURL(file);
+  });
+  // Reset so same file can be re-added
+  input.value = '';
+  autosave();
+}
+
+function renderThumb(grid, storeKey, idx, dataUrl, name) {
+  const thumb = document.createElement('div');
+  thumb.className = 'img-thumb';
+  thumb.dataset.idx = idx;
+  thumb.innerHTML = `
+    <img src="${dataUrl}" alt="${name}">
+    <button class="remove-btn" onclick="removeImage('${storeKey}',${idx},this)" title="Remove">✕</button>
+    <div class="img-caption">${name}</div>`;
+  grid.appendChild(thumb);
+}
+
+function removeImage(storeKey, idx, btn) {
+  imageStore[storeKey].splice(idx, 1);
+  btn.closest('.img-thumb').remove();
+  // Re-index remaining
+  const grid = btn.closest('.img-preview-grid');
+  grid.querySelectorAll('.img-thumb').forEach((t, i) => {
+    t.dataset.idx = i;
+    t.querySelector('.remove-btn').setAttribute('onclick', `removeImage('${storeKey}',${i},this)`);
+  });
+  autosave();
+}
+
+// ── AUTOSAVE (localStorage) ────────────────────────────────────────────────
+function autosave() {
+  try {
+    const data = {
+      name:       document.getElementById('student-name').value,
+      cls:        document.getElementById('student-class').value,
+      topic:      document.getElementById('topic').value,
+      audience:   document.getElementById('audience').value,
+      purpose:    document.getElementById('purpose').value,
+      industry:   document.getElementById('industry').value,
+      inspiration:document.getElementById('inspiration').value,
+      font:       document.getElementById('font-choice').value,
+      mood:       document.getElementById('mood').value,
+      colors:     selectedColors,
+      images:     imageStore,
+    };
+    PAGE_NAMES.forEach((_,pi) => {
+      SECTIONS.forEach(sec => {
+        const k = `p${pi}-${sec.key}`;
+        const el = document.getElementById(`${k}-desc`);
+        if (el) data[`${k}-desc`] = el.value;
+      });
+      const notes = document.getElementById(`p${pi}-notes`);
+      if (notes) data[`p${pi}-notes`] = notes.value;
+    });
+    localStorage.setItem('wireframe-planner', JSON.stringify(data));
+  } catch(e) { console.log('Autosave error:', e); }
+}
+
+function loadSaved() {
+  try {
+    const raw = localStorage.getItem('wireframe-planner');
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    const set = (id, val) => { const el = document.getElementById(id); if(el && val !== undefined) el.value = val; };
+    set('student-name', d.name); set('student-class', d.cls);
+    set('topic', d.topic); set('audience', d.audience); set('purpose', d.purpose);
+    set('industry', d.industry); set('inspiration', d.inspiration);
+    set('font-choice', d.font); set('mood', d.mood);
+    if (d.colors) { selectedColors = d.colors; renderChips(); }
+    if (d.images) {
+      Object.keys(d.images).forEach(storeKey => {
+        imageStore[storeKey] = d.images[storeKey];
+        const grid = document.getElementById(`${storeKey}-preview`);
+        if (grid) {
+          d.images[storeKey].forEach((img, idx) => {
+            renderThumb(grid, storeKey, idx, img.dataUrl, img.name);
+          });
+        }
+      });
+    }
+    PAGE_NAMES.forEach((_,pi) => {
+      SECTIONS.forEach(sec => {
+        const k = `p${pi}-${sec.key}`;
+        set(`${k}-desc`, d[`${k}-desc`]);
+      });
+      set(`p${pi}-notes`, d[`p${pi}-notes`]);
+      markDone(pi);
+    });
+  } catch(e) { console.log('Load error:', e); }
+}
+
+// Attach autosave to all inputs
+document.addEventListener('input', e => {
+  if (['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) autosave();
+});
+
+window.addEventListener('load', loadSaved);
+
+// ── PREVIEW ───────────────────────────────────────────────────────────────
+function previewSite() {
+  const topic  = document.getElementById('topic').value || 'My Community Website';
+  const font   = document.getElementById('font-choice').value || 'Arial';
+  const main   = selectedColors[0] || '#2563eb';
+  const accent = selectedColors[1] || '#f59e0b';
+
+  const pages = PAGE_NAMES.map((name, pi) => {
+    const content = SECTIONS.map(sec => {
+      const desc = document.getElementById(`p${pi}-${sec.key}-desc`)?.value || '';
+      const imgs = imageStore[`p${pi}-${sec.key}`] || [];
+      const imgHtml = imgs.map(img => `<img src="${img.dataUrl}" alt="${img.name}" style="max-width:200px;max-height:150px;border-radius:6px;object-fit:cover;">`).join('');
+      return `<div style="margin-bottom:18px;padding:14px;background:#fff;border-radius:8px;border:1px solid #e2e8f0">
+        <strong style="color:${main}">${sec.label}</strong>
+        <p style="margin:6px 0 8px;font-size:14px;color:#475569">${desc || '<em style="color:#94a3b8">No description yet</em>'}</p>
+        ${imgHtml ? `<div style="display:flex;gap:8px;flex-wrap:wrap">${imgHtml}</div>` : ''}
+      </div>`;
+    }).join('');
+    return { name, icon: PAGE_ICONS[pi], content };
+  });
+
+  const navLinks = pages.map((p,i) => `<a onclick="showPage(${i})" style="cursor:pointer;color:#fff;text-decoration:none;padding:6px 12px;border-radius:4px;font-weight:600">${p.icon} ${p.name}</a>`).join('');
+  const pageDivs = pages.map((p,i) => `<div id="pg${i}" style="display:${i===0?'block':'none'}">${p.content}</div>`).join('');
+
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${topic} Preview</title>
+    <style>*{box-sizing:border-box}body{margin:0;font-family:${font},Arial,sans-serif;background:#f8fafc}</style></head>
+    <body>
+    <div style="background:${main};color:#fff;padding:16px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <strong style="font-size:18px">${topic}</strong>
+      <nav style="display:flex;gap:4px;flex-wrap:wrap">${navLinks}</nav>
+    </div>
+    <div style="max-width:860px;margin:24px auto;padding:0 16px">
+      <script>function showPage(i){document.querySelectorAll('[id^=pg]').forEach((el,j)=>el.style.display=j===i?'block':'none')}
+      <\/script>
+      ${pageDivs}
+    </div></body></html>`;
+
+  const w = window.open('', '_blank');
+  w.document.write(html);
+  w.document.close();
+}
+
+// ── EXPORT HTML WITH EMBEDDED IMAGES ──────────────────────────────────────
+function exportHTML() {
+  const topic  = document.getElementById('topic').value || 'My Community Website';
+  const studentName = document.getElementById('student-name').value || 'Student';
+  const font   = document.getElementById('font-choice').value || 'Arial';
+  const main   = selectedColors[0] || '#2563eb';
+  const accent = selectedColors[1] || '#f59e0b';
+
+  let pagesHTML = PAGE_NAMES.map((pageName, pi) => {
+    let pageContent = `<h1>${pageName}</h1>`;
+    
+    SECTIONS.forEach(sec => {
+      const desc = document.getElementById(`p${pi}-${sec.key}-desc`)?.value || '';
+      const imgs = imageStore[`p${pi}-${sec.key}`] || [];
+      
+      pageContent += `<div style="margin:20px 0;padding:15px;border:1px solid #ddd;border-radius:6px">
+        <h2 style="color:${main};margin-top:0">${sec.label}</h2>
+        <p>${desc || '<em>(No description provided)</em>'}</p>`;
+      
+      if (imgs.length > 0) {
+        pageContent += `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">`;
+        imgs.forEach(img => {
+          pageContent += `<img src="${img.dataUrl}" alt="${img.name}" style="max-width:200px;height:auto;border-radius:6px">`;
+        });
+        pageContent += `</div>`;
+      }
+      
+      pageContent += `</div>`;
+    });
+
+    const notes = document.getElementById(`p${pi}-notes`)?.value || '';
+    if (notes) {
+      pageContent += `<div style="margin:20px 0;padding:15px;background:#f0f7ff;border-radius:6px;border-left:4px solid ${main}">
+        <h3>Notes:</h3>
+        <p>${notes}</p>
+      </div>`;
+    }
+
+    return `<section style="page-break-after:always;padding:20px;margin:20px 0">
+      ${pageContent}
+    </section>`;
+  }).join('');
+
+  const moodboardImgs = imageStore['moodboard-preview'] || [];
+  let moodboardHTML = '';
+  if (moodboardImgs.length > 0) {
+    moodboardHTML = `<section style="page-break-after:always;padding:20px;margin:20px 0">
+      <h1>Moodboard / Inspiration</h1>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px">`;
+    moodboardImgs.forEach(img => {
+      moodboardHTML += `<img src="${img.dataUrl}" alt="${img.name}" style="width:100%;height:auto;border-radius:6px;border:1px solid #ddd">`;
+    });
+    moodboardHTML += `</div></section>`;
+  }
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${topic} - Website Design Plan</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: ${font}, Arial, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    header {
+      background: ${main};
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      border-bottom: 4px solid ${accent};
+    }
+    header h1 { font-size: 32px; margin-bottom: 10px; }
+    header p { font-size: 14px; opacity: 0.9; }
+    .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+    section { background: white; margin: 20px 0; padding: 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    h1 { color: ${main}; font-size: 24px; margin-top: 0; margin-bottom: 15px; border-bottom: 2px solid ${main}; padding-bottom: 10px; }
+    h2 { color: ${main}; font-size: 18px; margin-top: 15px; margin-bottom: 10px; }
+    h3 { color: ${accent}; font-size: 16px; margin-top: 10px; }
+    img { max-width: 100%; height: auto; display: block; }
+    .design-summary { background: linear-gradient(135deg, ${main}15 0%, ${accent}15 100%); padding: 20px; border-left: 4px solid ${main}; border-radius: 6px; margin-bottom: 20px; }
+    .design-summary h2 { color: ${main}; margin-top: 0; }
+    .design-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 15px 0; }
+    .design-item { padding: 15px; background: #f8fafc; border-radius: 6px; border-left: 4px solid ${main}; }
+    .design-item strong { color: ${main}; }
+    footer { text-align: center; padding: 20px; color: #64748b; font-size: 12px; border-top: 1px solid #e2e8f0; margin-top: 40px; }
+    @media print {
+      body { background: white; }
+      section { box-shadow: none; border: 1px solid #e2e8f0; }
+      page-break-after: always;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🖥️ ${topic}</h1>
+    <p>Website Design Plan by ${studentName}</p>
+  </header>
+
+  <div class="container">
+    <section class="design-summary">
+      <h2>Design Concept</h2>
+      <div class="design-grid">
+        <div class="design-item">
+          <strong>Target Audience:</strong>
+          <p>${document.getElementById('audience').value || 'Not specified'}</p>
+        </div>
+        <div class="design-item">
+          <strong>Purpose:</strong>
+          <p>${document.getElementById('purpose').value || 'Not specified'}</p>
+        </div>
+        <div class="design-item">
+          <strong>Industry:</strong>
+          <p>${document.getElementById('industry').value || 'Not specified'}</p>
+        </div>
+        <div class="design-item">
+          <strong>Style / Mood:</strong>
+          <p>${document.getElementById('mood').value || 'Not specified'}</p>
+        </div>
+      </div>
+      <div class="design-grid">
+        <div class="design-item">
+          <strong>Main Font:</strong>
+          <p>${font}</p>
+        </div>
+        <div class="design-item">
+          <strong>Main Color:</strong>
+          <p><span style="display:inline-block;width:20px;height:20px;background:${main};border-radius:4px;vertical-align:middle"></span> ${main}</p>
+        </div>
+        <div class="design-item">
+          <strong>Accent Color:</strong>
+          <p><span style="display:inline-block;width:20px;height:20px;background:${accent};border-radius:4px;vertical-align:middle"></span> ${accent}</p>
+        </div>
+      </div>
+    </section>
+
+    ${moodboardHTML}
+    ${pagesHTML}
+
+    <footer>
+      <p>Generated from Website Wireframe Planning Guide | Media Arts in Practice – Unit C</p>
+      <p>Created: ${new Date().toLocaleDateString()}</p>
+    </footer>
+  </div>
+</body>
+</html>`;
+
+  const blob = new Blob([html], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `${studentName}-website-plan.html`;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+</script>
+</body>
+</html>
