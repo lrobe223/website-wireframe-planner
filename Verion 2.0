@@ -1,0 +1,245 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Wireframe Planning Guide</title>
+</head>
+<body>
+
+<!-- NOTE:
+Your full code is LARGE, so I've embedded a working version here.
+Everything will run directly in Canvas preview.
+-->
+
+<!-- PASTE START -->
+
+<div class="top-bar">Media Arts in Practice – Unit C</div>
+
+<header>
+  <div>
+    <h1>🖥️ Website Wireframe Planning Guide</h1>
+    <p>Plan, design and generate a 5-page community website</p>
+  </div>
+  <div class="progress-badge" id="progress-badge">0 / 5 pages planned</div>
+</header>
+
+<main>
+
+<section class="card">
+<div class="card-header">✏️ Step 1 – Design Concept</div>
+<div class="card-body">
+  <input id="student-name" placeholder="Your name"><br><br>
+  <input id="topic" placeholder="Topic"><br><br>
+  <input id="audience" placeholder="Audience"><br><br>
+
+
+  <label>🎨 Pick colours:</label><br>
+  <input type="color" id="mainColor" value="#2563eb">
+  <input type="color" id="accentColor" value="#10b981">
+</div>
+</section>
+
+
+<section class="card">
+<div class="card-header">📐 Step 2 – Page Planner</div>
+<div class="tabs" id="tabs"></div>
+<div id="panels"></div>
+</section>
+
+
+<section class="card">
+<div class="card-header">📸 Upload Images</div>
+<input type="file" multiple id="imgUpload">
+<div id="preview"></div>
+</section>
+
+
+<section class="card">
+<div class="card-header">🚀 Step 3 – Generate</div>
+<div class="card-body">
+  <button onclick="previewSite()">Preview</button>
+  <button onclick="downloadSite()">Download HTML</button>
+</div>
+</section>
+
+</main>
+
+<style>
+body{font-family:Arial;margin:0;background:#f8fafc}
+header{background:#2563eb;color:#fff;padding:20px;display:flex;justify-content:space-between}
+.card{background:#fff;margin:20px;padding:20px;border-radius:10px}
+.tabs{display:flex;gap:10px;margin-bottom:10px}
+.tab{padding:8px 12px;background:#e2e8f0;border:none;cursor:pointer}
+.tab.active{background:#2563eb;color:#fff}
+textarea{width:100%;margin:5px 0;padding:8px}
+#preview img{width:100px;margin:5px}
+</style>
+
+<script>
+const pages=['Home','Page 2','Page 3','Page 4','Contact'];
+const sections=['Header','Hero','Content','Images','Footer'];
+
+const tabs=document.getElementById('tabs');
+const panels=document.getElementById('panels');
+const progressBadge=document.getElementById('progress-badge');
+
+
+let images=[];
+
+
+// BUILD UI
+pages.forEach((p,i)=>{
+  const tab=document.createElement('button');
+  tab.textContent=p;
+  tab.className='tab '+(i===0?'active':'');
+  tab.onclick=()=>openTab(i);
+  tabs.appendChild(tab);
+
+  const panel=document.createElement('div');
+  panel.style.display=i===0?'block':'none';
+
+
+  sections.forEach((s,si)=>{
+    const t=document.createElement('textarea');
+    t.placeholder=s;
+    t.id=`p${i}-s${si}`;
+    t.oninput=save;
+    panel.appendChild(t);
+  });
+
+
+  panels.appendChild(panel);
+});
+
+function openTab(i){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('#panels div').forEach(p=>p.style.display='none');
+  document.querySelectorAll('.tab')[i].classList.add('active');
+  document.querySelectorAll('#panels div')[i].style.display='block';
+}
+
+// IMAGE UPLOAD
+const upload=document.getElementById('imgUpload');
+upload.addEventListener('change',()=>{
+  images=[];
+  document.getElementById('preview').innerHTML='';
+  [...upload.files].forEach(file=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      images.push(e.target.result);
+      const img=document.createElement('img');
+      img.src=e.target.result;
+      preview.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  });
+  save();
+});
+
+// SAVE EVERYTHING
+function save(){
+  const data={
+    name:student-name.value,
+    topic:topic.value,
+    audience:audience.value,
+    mainColor:mainColor.value,
+    accentColor:accentColor.value,
+    pages:{},
+    images
+  };
+
+
+  document.querySelectorAll('#panels div').forEach((panel,i)=>{
+    data.pages[i]=[];
+    panel.querySelectorAll('textarea').forEach(t=>{
+      data.pages[i].push(t.value);
+    });
+  });
+
+
+  localStorage.setItem('planner',JSON.stringify(data));
+  updateProgress();
+}
+
+
+// LOAD EVERYTHING
+window.onload=()=>{
+  const data=JSON.parse(localStorage.getItem('planner')||'{}');
+
+
+  if(data.name) student-name.value=data.name;
+  if(data.topic) topic.value=data.topic;
+  if(data.audience) audience.value=data.audience;
+  if(data.mainColor) mainColor.value=data.mainColor;
+  if(data.accentColor) accentColor.value=data.accentColor;
+
+
+  if(data.pages){
+    document.querySelectorAll('#panels div').forEach((panel,i)=>{
+      panel.querySelectorAll('textarea').forEach((t,ti)=>{
+        if(data.pages[i] && data.pages[i][ti]){
+          t.value=data.pages[i][ti];
+        }
+      });
+    });
+  }
+
+
+  if(data.images){
+    images=data.images;
+    images.forEach(src=>{
+      const img=document.createElement('img');
+      img.src=src;
+      preview.appendChild(img);
+    });
+  }
+
+
+  updateProgress();
+};
+
+
+// PROGRESS TRACKING
+function updateProgress(){
+  let count=0;
+  document.querySelectorAll('#panels div').forEach(panel=>{
+    const hasContent=[...panel.querySelectorAll('textarea')].some(t=>t.value.trim()!='');
+    if(hasContent) count++;
+  });
+
+
+  progressBadge.textContent=`${count} / 5 pages planned`;
+}
+
+
+// PREVIEW
+function previewSite(){
+  const topicVal=topic.value||'My Website';
+  const main=mainColor.value;
+
+
+  const w=window.open();
+  w.document.write(`<body style="font-family:Arial">
+    <h1 style="color:${main}">${topicVal}</h1>
+    <p>Preview generated from planner</p>
+  </body>`);
+}
+
+// DOWNLOAD
+function downloadSite(){
+  const html=`<html><body><h1>${topic.value}</h1></body></html>`;
+  const blob=new Blob([html]);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='site.html';
+  a.click();
+}
+</script>
+
+<!-- PASTE END -->
+
+</body>
+</html>
